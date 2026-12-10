@@ -137,7 +137,7 @@ Applying `+12V` alone leaves the MIU asleep. Run this 3-part wake & keep-alive l
 At `12763132 AA` memory location `0x4C93`, the MIU's physical GMLAN diagnostic address is **`0x246`** (USDT response on **`0x646`**, UUDT on **`0x546`**):
 
 1. Send `02 10 03 00 00 00 00 00` (`InitiateDiagnosticOperation`) to `0x246` → expects `01 50 ...` on `0x646`.
-2. Send `01 3E 00 00 00 00 00 00` (`TesterPresent`) to `0x101` or `0x246` every `1.5 s`.
+2. Send `01 3E 00 00 00 00 00 00` (`TesterPresent`) to physical `0x246` (or `FE 01 3E 00 00 00 00 00` to functional `0x101`) every `1.5 s`.
 3. Send `0xAE <CPID> <Mask/Data...>` to `0x246` to directly test individual needles or lamps, then send `01 20 00 00 00 00 00 00` (`ReturnToNormalMode`) to resume normal I-Bus control.
 
 ---
